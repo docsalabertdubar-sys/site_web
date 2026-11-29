@@ -25,6 +25,10 @@ html {
     scroll-behavior: smooth;
 }
 
+section[id] {
+    scroll-margin-top: 120px;
+}
+
 body {
     font-family: var(--font-body);
     color: var(--text-dark);
@@ -53,7 +57,11 @@ body {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    height: 76px;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    min-height: 76px;
+    padding-top: 14px;
+    padding-bottom: 14px;
 }
 
 .logo {
@@ -67,8 +75,9 @@ body {
 .main-nav ul {
     list-style: none;
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
-    gap: 28px;
+    gap: 10px 20px;
 }
 
 .main-nav a {
@@ -137,6 +146,7 @@ body {
 
 .hero-buttons {
     display: flex;
+    flex-wrap: wrap;
     gap: 16px;
 }
 
@@ -236,20 +246,86 @@ body {
     background-color: var(--accent);
 }
 
-.about-content p {
-    font-size: 1.05rem;
+.section-intro {
+    margin-top: 16px;
     color: var(--text-muted);
-    margin-bottom: 20px;
+    font-style: italic;
+}
+
+.prose {
     max-width: 800px;
 }
 
+.prose p,
+.prose li {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+}
+
+.prose p {
+    margin-bottom: 20px;
+}
+
+.prose ul {
+    padding-left: 22px;
+    margin-bottom: 20px;
+}
+
+.prose li {
+    margin-bottom: 8px;
+}
+
+.prose a {
+    color: var(--primary);
+    overflow-wrap: anywhere;
+}
+
+.prose h3,
+.block-title {
+    font-family: var(--font-heading);
+    font-size: 1.35rem;
+    color: var(--primary);
+    margin: 32px 0 12px;
+}
+
+.section-header + .prose > h3:first-child,
+.section-header + .block-title {
+    margin-top: 0;
+}
+
+.prose .lead {
+    font-size: 1.15rem;
+    color: var(--text-dark);
+}
+
+.callout {
+    margin-top: 32px;
+    padding: 24px 28px;
+    background-color: #eaf2f2;
+    border-left: 4px solid var(--accent);
+    border-radius: 6px;
+}
+
+.callout h3 {
+    margin: 0 0 8px;
+    font-size: 1.15rem;
+}
+
+.callout p {
+    margin-bottom: 0;
+}
+
 /* =========================================
-   Cards Grid (Specialties)
+   Cards Grid
    ========================================= */
 .cards-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
     gap: 24px;
+}
+
+.cards-grid-two {
+    grid-template-columns: repeat(2, 1fr);
 }
 
 .card {
@@ -340,6 +416,11 @@ body {
     opacity: 0.8;
 }
 
+.contact-info a {
+    color: #ffffff;
+    overflow-wrap: anywhere;
+}
+
 .hours-box {
     background-color: var(--primary-dark);
     padding: 32px;
@@ -389,9 +470,16 @@ body {
    Responsive Design (Mobile)
    ========================================= */
 @media (max-width: 768px) {
+    .site-header {
+        position: static;
+    }
+
+    section[id] {
+        scroll-margin-top: 0;
+    }
+
     .header-container {
         flex-direction: column;
-        height: auto;
         padding: 16px 24px;
         gap: 12px;
     }
@@ -403,7 +491,8 @@ body {
     }
 
     .hero-container,
-    .contact-grid {
+    .contact-grid,
+    .cards-grid-two {
         grid-template-columns: 1fr;
     }
 
