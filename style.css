@@ -2,15 +2,19 @@
    Variables & Reset
    ========================================= */
 :root {
-    --primary: #1f4e5f;       /* Deep Medical Slate Teal */
-    --primary-dark: #143642;
-    --accent: #79a8a9;        /* Soft Sage Teal */
-    --bg-main: #ffffff;
-    --bg-light: #f4f7f8;
-    --text-dark: #2c3539;
-    --text-muted: #5c6b73;
-    --border-color: #e0e6e9;
-    
+    --primary: #a44a2f;       /* Terracotta */
+    --primary-dark: #7e3622;  /* Fired clay */
+    --accent: #d9a07a;        /* Soft sand */
+    --accent-soft: #f3dfd2;   /* Pale clay */
+    --bg-main: #fffaf5;       /* Warm cream */
+    --bg-light: #f5ebe1;      /* Linen */
+    --text-dark: #3b2a23;
+    --text-muted: #6b564b;
+    --border-color: #eadbcf;
+
+    --radius: 14px;
+    --shadow-soft: 0 10px 30px -12px rgba(126, 54, 34, 0.18);
+
     --font-heading: 'Lora', Georgia, serif;
     --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
 }
@@ -26,14 +30,15 @@ html {
 }
 
 section[id] {
-    scroll-margin-top: 120px;
+    scroll-margin-top: 110px;
 }
 
 body {
     font-family: var(--font-body);
     color: var(--text-dark);
-    line-height: 1.7;
+    line-height: 1.75;
     background-color: var(--bg-main);
+    -webkit-font-smoothing: antialiased;
 }
 
 .container {
@@ -46,7 +51,9 @@ body {
    Header & Navigation
    ========================================= */
 .site-header {
-    background: var(--bg-main);
+    background: rgba(255, 250, 245, 0.92);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--border-color);
     position: sticky;
     top: 0;
@@ -66,9 +73,9 @@ body {
 
 .logo {
     font-family: var(--font-heading);
-    font-size: 1.4rem;
+    font-size: 1.35rem;
     font-weight: 600;
-    color: var(--primary);
+    color: var(--primary-dark);
     text-decoration: none;
 }
 
@@ -77,14 +84,13 @@ body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px 20px;
+    gap: 10px 22px;
 }
 
 .main-nav a {
     text-decoration: none;
     color: var(--text-dark);
-    font-size: 0.95rem;
-    font-weight: 400;
+    font-size: 0.93rem;
     transition: color 0.2s;
 }
 
@@ -95,9 +101,10 @@ body {
 .main-nav .nav-cta {
     background-color: var(--primary);
     color: #ffffff;
-    padding: 10px 18px;
-    border-radius: 6px;
+    padding: 10px 20px;
+    border-radius: 999px;
     font-weight: 600;
+    transition: background-color 0.2s;
 }
 
 .main-nav .nav-cta:hover {
@@ -109,14 +116,16 @@ body {
    Hero Section
    ========================================= */
 .hero {
-    padding: 80px 0;
-    background-color: var(--bg-light);
+    padding: 96px 0 88px;
+    background:
+        radial-gradient(circle at 85% 20%, var(--accent-soft) 0, transparent 45%),
+        var(--bg-light);
 }
 
 .hero-container {
     display: grid;
     grid-template-columns: 1.2fr 0.8fr;
-    gap: 48px;
+    gap: 56px;
     align-items: center;
 }
 
@@ -124,16 +133,17 @@ body {
     display: inline-block;
     text-transform: uppercase;
     letter-spacing: 1.5px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     color: var(--primary);
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 .hero h1 {
     font-family: var(--font-heading);
-    font-size: 2.6rem;
-    line-height: 1.2;
+    font-weight: 600;
+    font-size: 2.75rem;
+    line-height: 1.18;
     color: var(--text-dark);
     margin-bottom: 20px;
 }
@@ -150,18 +160,19 @@ body {
     gap: 16px;
 }
 
+/* Arched frame for the portrait */
 .photo-placeholder {
     width: 100%;
     aspect-ratio: 4 / 5;
-    background-color: #dce5e8;
-    border-radius: 12px;
+    background-color: var(--accent-soft);
+    border-radius: 999px 999px var(--radius) var(--radius);
     display: flex;
     align-items: center;
     justify-content: center;
     text-align: center;
-    padding: 20px;
+    padding: 40px 28px;
     color: var(--text-muted);
-    border: 2px dashed #b0c2c9;
+    border: 2px dashed var(--accent);
 }
 
 /* =========================================
@@ -169,62 +180,56 @@ body {
    ========================================= */
 .btn {
     display: inline-block;
-    padding: 12px 24px;
-    border-radius: 6px;
+    padding: 13px 28px;
+    border-radius: 999px;
     text-decoration: none;
     font-weight: 600;
     font-size: 0.95rem;
-    transition: all 0.2s ease;
+    transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
     text-align: center;
+}
+
+.btn:hover {
+    transform: translateY(-1px);
 }
 
 .btn-primary {
     background-color: var(--primary);
     color: #ffffff;
+    box-shadow: var(--shadow-soft);
 }
 
 .btn-primary:hover {
     background-color: var(--primary-dark);
 }
 
-.btn-secondary {
-    background-color: transparent;
-    color: var(--primary);
-    border: 1.5px solid var(--primary);
-}
-
-.btn-secondary:hover {
-    background-color: var(--primary);
-    color: #ffffff;
-}
-
 .btn-light {
-    background-color: #ffffff;
-    color: var(--primary);
+    background-color: var(--bg-main);
+    color: var(--primary-dark);
 }
 
 .btn-light:hover {
-    background-color: var(--bg-light);
+    background-color: var(--accent-soft);
 }
 
 .full-width {
     display: block;
     width: 100%;
-    margin-top: 20px;
+    margin-top: 24px;
 }
 
 /* =========================================
    General Sections & Typography
    ========================================= */
 .section {
-    padding: 80px 0;
+    padding: 88px 0;
 }
 
 .bg-light {
     background-color: var(--bg-light);
 }
 
-.bg-teal {
+.bg-accent {
     background-color: var(--primary);
     color: #ffffff;
 }
@@ -235,25 +240,30 @@ body {
 
 .section-header h2 {
     font-family: var(--font-heading);
-    font-size: 2rem;
+    font-weight: 600;
+    font-size: 2.1rem;
+    line-height: 1.25;
     color: var(--text-dark);
-    margin-bottom: 12px;
+    margin-bottom: 14px;
 }
 
 .divider {
-    width: 50px;
+    width: 56px;
     height: 3px;
+    border-radius: 3px;
     background-color: var(--accent);
 }
 
 .section-intro {
     margin-top: 16px;
-    color: var(--text-muted);
+    font-family: var(--font-heading);
     font-style: italic;
+    font-size: 1.1rem;
+    color: var(--text-muted);
 }
 
 .prose {
-    max-width: 800px;
+    max-width: 760px;
 }
 
 .prose p,
@@ -275,6 +285,10 @@ body {
     margin-bottom: 8px;
 }
 
+.prose li::marker {
+    color: var(--primary);
+}
+
 .prose a {
     color: var(--primary);
     overflow-wrap: anywhere;
@@ -283,9 +297,10 @@ body {
 .prose h3,
 .block-title {
     font-family: var(--font-heading);
+    font-weight: 600;
     font-size: 1.35rem;
-    color: var(--primary);
-    margin: 32px 0 12px;
+    color: var(--primary-dark);
+    margin: 36px 0 12px;
 }
 
 .section-header + .prose > h3:first-child,
@@ -298,67 +313,19 @@ body {
     color: var(--text-dark);
 }
 
-.callout {
-    margin-top: 32px;
-    padding: 24px 28px;
-    background-color: #eaf2f2;
-    border-left: 4px solid var(--accent);
-    border-radius: 6px;
-}
-
-.callout h3 {
-    margin: 0 0 8px;
-    font-size: 1.15rem;
-}
-
-.callout p {
-    margin-bottom: 0;
-}
-
-/* =========================================
-   Cards Grid
-   ========================================= */
-.cards-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 24px;
-}
-
-.cards-grid-two {
-    grid-template-columns: repeat(2, 1fr);
-}
-
-.card {
-    background: var(--bg-main);
-    padding: 32px;
-    border-radius: 8px;
-    border: 1px solid var(--border-color);
-}
-
-.card h3 {
-    font-family: var(--font-heading);
-    font-size: 1.25rem;
-    color: var(--primary);
-    margin-bottom: 12px;
-}
-
-.card p {
-    color: var(--text-muted);
-    font-size: 0.95rem;
-}
-
 /* =========================================
    Credentials Timeline
    ========================================= */
 .credentials-list {
     list-style: none;
-    max-width: 800px;
+    max-width: 760px;
+    margin-bottom: 8px;
 }
 
 .credentials-list li {
     display: flex;
     gap: 24px;
-    padding: 20px 0;
+    padding: 18px 0;
     border-bottom: 1px solid var(--border-color);
 }
 
@@ -375,12 +342,40 @@ body {
 .credentials-list .details strong {
     display: block;
     font-size: 1.05rem;
+    font-weight: 600;
     color: var(--text-dark);
 }
 
 .credentials-list .details span {
     color: var(--text-muted);
     font-size: 0.95rem;
+}
+
+/* =========================================
+   Fees
+   ========================================= */
+.fees-list {
+    list-style: none;
+    max-width: 640px;
+}
+
+.fees-list li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+    font-size: 1rem;
+    color: var(--text-muted);
+}
+
+.fees-list li:last-child {
+    border-bottom: none;
+}
+
+.fee-price {
+    white-space: nowrap;
 }
 
 /* =========================================
@@ -395,12 +390,14 @@ body {
 
 .contact-info h2 {
     font-family: var(--font-heading);
-    font-size: 2rem;
+    font-weight: 600;
+    font-size: 2.1rem;
+    line-height: 1.25;
     margin-bottom: 16px;
 }
 
 .contact-info > p {
-    opacity: 0.9;
+    opacity: 0.92;
     margin-bottom: 28px;
 }
 
@@ -410,10 +407,11 @@ body {
 
 .info-block strong {
     display: block;
-    font-size: 0.85rem;
+    font-size: 0.8rem;
+    font-weight: 600;
     text-transform: uppercase;
-    letter-spacing: 1px;
-    opacity: 0.8;
+    letter-spacing: 1.2px;
+    opacity: 0.85;
 }
 
 .contact-info a {
@@ -423,12 +421,14 @@ body {
 
 .hours-box {
     background-color: var(--primary-dark);
-    padding: 32px;
-    border-radius: 10px;
+    padding: 36px;
+    border-radius: var(--radius);
+    box-shadow: 0 18px 40px -20px rgba(40, 15, 8, 0.5);
 }
 
 .hours-box h3 {
     font-family: var(--font-heading);
+    font-weight: 600;
     margin-bottom: 20px;
     font-size: 1.35rem;
 }
@@ -440,8 +440,9 @@ body {
 .hours-list li {
     display: flex;
     justify-content: space-between;
+    gap: 16px;
     padding: 10px 0;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
     font-size: 0.95rem;
 }
 
@@ -453,9 +454,9 @@ body {
    Footer
    ========================================= */
 .site-footer {
-    background-color: #102a34;
-    color: rgba(255, 255, 255, 0.7);
-    padding: 32px 0;
+    background-color: #2e1f1a;
+    color: rgba(255, 245, 238, 0.75);
+    padding: 36px 0;
     text-align: center;
     font-size: 0.85rem;
 }
@@ -463,7 +464,7 @@ body {
 .footer-note {
     margin-top: 8px;
     font-size: 0.8rem;
-    opacity: 0.7;
+    opacity: 0.75;
 }
 
 /* =========================================
@@ -485,23 +486,37 @@ body {
     }
 
     .main-nav ul {
-        gap: 16px;
-        flex-wrap: wrap;
+        gap: 12px 16px;
         justify-content: center;
     }
 
+    .hero {
+        padding: 64px 0;
+    }
+
+    .section {
+        padding: 64px 0;
+    }
+
     .hero-container,
-    .contact-grid,
-    .cards-grid-two {
+    .contact-grid {
         grid-template-columns: 1fr;
     }
 
+    .hero-image {
+        max-width: 320px;
+    }
+
     .hero h1 {
-        font-size: 2rem;
+        font-size: 2.1rem;
     }
 
     .credentials-list li {
         flex-direction: column;
         gap: 4px;
+    }
+
+    .fees-list li {
+        gap: 16px;
     }
 }
